@@ -382,12 +382,8 @@
 </script>
 
 
-<style>
-    html.dark .practicebank-prompt-card {
-        --practicebank-prompt-accent: #6366f1;
-        --practicebank-prompt-icon: #a5b4fc;
-    }
-</style>
+<link rel="stylesheet" href="/static/study-mode.css">
+<script src="/static/study-mode.js" defer></script>
 
 
 <style>
@@ -1190,7 +1186,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
     <div class="problem-body">
 <p>Suppose you have a directed graph with 8 nodes and 7 edges. If you were to run the Bellman-Ford algorithm on this graph with early stopping implemented, what is the <b>minimum</b> number of times the outer for loop could possibly run? You should assume that all 8 nodes are reachable from the source node.</p>
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>1</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p>2</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>2</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>4</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>7</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>8</p></label></div></form></div>
@@ -1452,7 +1448,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>BFS</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>DFS</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>Bellman-Ford</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p>Dijkstra's Algorithm</p></label></div></form></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>Dijkstra's Algorithm</p></label></div></form></div>
 <details>
     <summary>Solution</summary>
 <p>Dijkstra's Algorithm.</p>
@@ -1475,7 +1471,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
 <p>Suppose you are planning a trip by air from San Diego to another city, with potentially multiple stops in between. You are thinking about the flights as a graph, where each airport is a node and each flight is an edge. You don't care about the travel time, and instead care about the cost, so the weight of an edge is the cost of that flight. Also suppose that the airline has a special deal, where flights between certain cities will give you frequent flyer miles, or points towards free flights that you can use later in your trip. In other words, some flights have a negative cost. If you want to find the lowest cost route, which algorithm would be the best choice?</p>
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>BFS</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>DFS</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p>Bellman-Ford</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>Bellman-Ford</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>Dijkstra's Algorithm</p></label></div></form></div>
 <details>
     <summary>Solution</summary>

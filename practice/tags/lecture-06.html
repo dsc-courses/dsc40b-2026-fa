@@ -382,12 +382,8 @@
 </script>
 
 
-<style>
-    html.dark .practicebank-prompt-card {
-        --practicebank-prompt-accent: #6366f1;
-        --practicebank-prompt-icon: #a5b4fc;
-    }
-</style>
+<link rel="stylesheet" href="/static/study-mode.css">
+<script src="/static/study-mode.js" defer></script>
 
 
 <style>
@@ -1324,7 +1320,7 @@ def foo(n):
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + T(n)\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + T(n^2)\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + \Theta(n)\)</span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + \Theta(n^2)\)</span></p></label></div></form></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + \Theta(n^2)\)</span></p></label></div></form></div>
 <details>
     <summary>Solution</summary>
 <p><span class="math-with-punctuation"><span class="math">\(T(n) = 2 T(n/2) + \Theta(n^2)\)</span>.</span></p>
@@ -1534,7 +1530,7 @@ def iterative_binary_search(arr, target):
 
     return None</code></pre>
 <p>Which of the following loop invariants are true, assuming that <span class="inline-code"><code>arr</code></span> is sorted and non-empty, and <span class="inline-code"><code>target</code></span> is <b>not</b> in the array? Select all that apply.</p>
-<div class="multiple-select"><div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>After each iteration, <span class="inline-code"><code>stop - start >= 0</code></span>.</p></label></div>
+<div class="multiple-select"><div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p>After each iteration, <span class="inline-code"><code>stop - start >= 0</code></span>.</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>After each iteration, <span class="inline-code"><code>stop - start >= 1</code></span>.</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>After each iteration, <span class="inline-code"><code>arr[start] <= target</code></span>.</p></label></div></div>
 <details>
@@ -1559,10 +1555,10 @@ def iterative_binary_search(arr, target):
 <p>Suppose you are sorting an array using selection sort. At the current iteration of selection sort, the array being sorted looks like this:</p>
 <pre class="code"><code class="language-python">[0, 1, 2, 2, 3, 4, 2, 10, 13, 4]</code></pre>
 <p>Which of the following are possible options for how many times the outer for loop has run? Select all that apply.</p>
-<div class="multiple-select"><div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>1</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>2</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>3</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>4</p></label></div>
+<div class="multiple-select"><div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p>1</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p>2</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p>3</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p>4</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>5</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>6</p></label></div></div>
 <details>

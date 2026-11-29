@@ -382,12 +382,8 @@
 </script>
 
 
-<style>
-    html.dark .practicebank-prompt-card {
-        --practicebank-prompt-accent: #6366f1;
-        --practicebank-prompt-icon: #a5b4fc;
-    }
-</style>
+<link rel="stylesheet" href="/static/study-mode.css">
+<script src="/static/study-mode.js" defer></script>
 
 
 <style>
@@ -1210,7 +1206,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
     <div class="problem-body">
 <p>Suppose you have a directed graph with 8 nodes and 7 edges. If you were to run the Bellman-Ford algorithm on this graph with early stopping implemented, what is the <b>minimum</b> number of times the outer for loop could possibly run? You should assume that all 8 nodes are reachable from the source node.</p>
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>1</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p>2</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>2</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>4</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>7</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>8</p></label></div></form></div>

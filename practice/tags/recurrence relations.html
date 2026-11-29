@@ -382,12 +382,8 @@
 </script>
 
 
-<style>
-    html.dark .practicebank-prompt-card {
-        --practicebank-prompt-accent: #6366f1;
-        --practicebank-prompt-icon: #a5b4fc;
-    }
-</style>
+<link rel="stylesheet" href="/static/study-mode.css">
+<script src="/static/study-mode.js" defer></script>
 
 
 <style>
@@ -1345,7 +1341,7 @@ def foo(n):
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + T(n)\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + T(n^2)\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + \Theta(n)\)</span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + \Theta(n^2)\)</span></p></label></div></form></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + \Theta(n^2)\)</span></p></label></div></form></div>
 <details>
     <summary>Solution</summary>
 <p><span class="math-with-punctuation"><span class="math">\(T(n) = 2 T(n/2) + \Theta(n^2)\)</span>.</span></p>

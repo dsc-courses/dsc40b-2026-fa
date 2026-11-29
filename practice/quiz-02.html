@@ -382,12 +382,8 @@
 </script>
 
 
-<style>
-    html.dark .practicebank-prompt-card {
-        --practicebank-prompt-accent: #6366f1;
-        --practicebank-prompt-icon: #a5b4fc;
-    }
-</style>
+<link rel="stylesheet" href="/static/study-mode.css">
+<script src="/static/study-mode.js" defer></script>
 
 
 <style>
@@ -1206,12 +1202,12 @@ def boo(n):
 <p>Consider the function <span class="math">\(f(n) = 5n^2 - 100n + 100.\)</span> Which of the following asymptotic bounds are true? Choose <b>all</b> that apply.</p>
 <div class="multiple-select"><div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p><span class="math">\(\Theta(n)\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p><span class="math">\(O(n)\)</span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p><span class="math">\(\Omega(n)\)</span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p><span class="math">\(\Theta(n^2)\)</span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p><span class="math">\(O(n^2)\)</span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p><span class="math">\(\Omega(n^2)\)</span></p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p><span class="math">\(\Omega(n)\)</span></p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p><span class="math">\(\Theta(n^2)\)</span></p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p><span class="math">\(O(n^2)\)</span></p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p><span class="math">\(\Omega(n^2)\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p><span class="math">\(\Theta(n^3)\)</span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p><span class="math">\(O(n^3)\)</span></p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p><span class="math">\(O(n^3)\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p><span class="math">\(\Omega(n^3)\)</span></p></label></div></div>
 <details>
     <summary>Solution</summary>

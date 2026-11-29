@@ -382,12 +382,8 @@
 </script>
 
 
-<style>
-    html.dark .practicebank-prompt-card {
-        --practicebank-prompt-accent: #6366f1;
-        --practicebank-prompt-icon: #a5b4fc;
-    }
-</style>
+<link rel="stylesheet" href="/static/study-mode.css">
+<script src="/static/study-mode.js" defer></script>
 
 
 <style>
@@ -1148,7 +1144,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
         <div class="problem">
     <div class="problem-body">
 <p>What type of graph would be best for representing a network of friends on social media, where friendships are mutual? (i.e., if person A is person B's friend, person B is also person A's friend)</p>
-<div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>Undirected graph</p></label></div>
+<div class="multiple-choices"><form><div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>Undirected graph</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>Directed graph</p></label></div></form></div>
 <details>
     <summary>Solution</summary>
@@ -1235,7 +1231,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
 <p>Suppose <span class="math">\(u\)</span> is a node in a complete, undirected graph <span class="math-with-punctuation"><span class="math">\(G = (V,E)\)</span>.</span> What is the degree of <span class="math-with-punctuation"><span class="math">\(u\)</span>?</span> Remember, an undirected graph is <i>complete</i> if it contains every possible edge.</p>
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(|V|\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(|E|\)</span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(|V| - 1\)</span></p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(|V| - 1\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(|E| - 1\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(|V|^2\)</span></p></label></div></form></div>
 <details>
@@ -1324,7 +1320,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(\{\{0, 1, 5, 7\}, \{2, 3, 4, 6\}\}\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(\{\{0, 1, 5, 2, 4\}, \{3, 6, 7\}\}\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(\{\{0, 1, 5\}, \{2, 3, 4, 6, 7\}\}\)</span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(\{\{0, 1, 5\}, \{2, 3, 4, 6\}, \{7\}\}\)</span></p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(\{\{0, 1, 5\}, \{2, 3, 4, 6\}, \{7\}\}\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(\{\{0, 1, 5\}, \{2, 3, 4, 6\}\}\)</span></p></label></div></form></div>
 <details>
     <summary>Solution</summary>
@@ -1443,7 +1439,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
 <p>You are told that a <b>directed</b> graph has 10 nodes. If the graph is fully connected with the exception of self loops (meaning, it has all possible edges except self loops) how many edges are there?</p>
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>80</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>89</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p>90</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>90</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>99</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>100</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>110</p></label></div></form></div>
@@ -1777,7 +1773,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
 <p>Let <span class="math">\(A\)</span> be the adjacency matrix representing a directed graph with <span class="math">\(n\)</span> nodes. What is the greatest possible sum of any <i>row</i> of <span class="math-with-punctuation"><span class="math">\(A\)</span>?</span></p>
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(1\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(n - 1\)</span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(n\)</span></p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(n\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(n^2 - 1\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(n^2\)</span></p></label></div></form></div>
 <details>
@@ -1801,7 +1797,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
     <div class="problem-body">
 <p>Let <span class="math">\(A\)</span> be the adjacency matrix representing an undirected graph with <span class="math">\(n\)</span> nodes. What is the greatest possible sum of any <i>row</i> of <span class="math-with-punctuation"><span class="math">\(A\)</span>?</span></p>
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(1\)</span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(n - 1\)</span></p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(n - 1\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(n\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(n^2 - 1\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(n^2\)</span></p></label></div></form></div>

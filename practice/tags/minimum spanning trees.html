@@ -382,12 +382,8 @@
 </script>
 
 
-<style>
-    html.dark .practicebank-prompt-card {
-        --practicebank-prompt-accent: #6366f1;
-        --practicebank-prompt-icon: #a5b4fc;
-    }
-</style>
+<link rel="stylesheet" href="/static/study-mode.css">
+<script src="/static/study-mode.js" defer></script>
 
 
 <style>
@@ -1148,7 +1144,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
         <div class="problem">
     <div class="problem-body">
 <p>Let <span class="math">\(G\)</span> be a connected graph with 9 nodes. As you know, there may be multiple minimum spanning trees of this graph. How many edges must be included in any given minimum spanning tree?</p>
-<div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>8</p></label></div>
+<div class="multiple-choices"><form><div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>8</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>9</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>10</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>The number of edges can vary between different minimum spanning trees.</p></label></div></form></div>
@@ -1218,7 +1214,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
 <p>In what order are the edges of this graph added to the minimum spanning tree?</p>
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>(A, D), (D, B), (A, C), (C, E)</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>(A, E), (B, D), (C, E), (A, B)</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p>(A, D), (A, C), (A, B), (C, E)</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>(A, D), (A, C), (A, B), (C, E)</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>(A, D), (D, B), (A, C), (C, E), (B, D), (A, E)</p></label></div></form></div>
 <details>
     <summary>Solution</summary>

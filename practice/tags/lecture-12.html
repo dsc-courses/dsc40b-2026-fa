@@ -382,12 +382,8 @@
 </script>
 
 
-<style>
-    html.dark .practicebank-prompt-card {
-        --practicebank-prompt-accent: #6366f1;
-        --practicebank-prompt-icon: #a5b4fc;
-    }
-</style>
+<link rel="stylesheet" href="/static/study-mode.css">
+<script src="/static/study-mode.js" defer></script>
 
 
 <style>
@@ -1195,7 +1191,7 @@ def modified_bfs(graph, source):
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(\Theta(V)\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(\Theta(E)\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(\Theta(V + E)\)</span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(\Theta(V E + V)\)</span></p></label></div></form></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(\Theta(V E + V)\)</span></p></label></div></form></div>
 <details>
     <summary>Solution</summary>
 <p><span class="math-with-punctuation"><span class="math">\(\Theta(V E + V)\)</span>.</span></p>
@@ -1281,7 +1277,7 @@ def modified_bfs(graph, source):
 <p>Suppose a <i>breadth</i> first search (BFS) is run on the graph shown below using node <span class="math">\(u_4\)</span> as the source and the convention that <span class="inline-code"><code>graph.neighbors</code></span> produces nodes in ascending order by label. What will be the predecessor of <span class="math">\(u_6\)</span> in the BFS?</p>
 <center><div class="image"><img src="../images/248/f1.png" /></div></center>
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(u_1\)</span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(u_2\)</span></p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(u_2\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(u_3\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(u_4\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(u_5\)</span></p></label></div>
@@ -1497,7 +1493,7 @@ def modified_bfs(graph, source):
 <p>Consider the following problem: you're given an unweighted graph <span class="math-with-punctuation"><span class="math">\(G\)</span>,</span> a source node <span class="math-with-punctuation"><span class="math">\(u\)</span>,</span> a destination node <span class="math-with-punctuation"><span class="math">\(v\)</span>,</span> and an "intermediate" node <span class="math-with-punctuation"><span class="math">\(x\)</span>.</span> Your goal is to find a shortest path from <span class="math">\(u\)</span> to <span class="math">\(v\)</span> that passes through <span class="math-with-punctuation"><span class="math">\(x\)</span>.</span></p>
 <p>Your friend proposes the following algorithm: run a BFS starting at node <span class="math-with-punctuation"><span class="math">\(u\)</span>,</span> then terminate it when it reaches node <span class="math-with-punctuation"><span class="math">\(x\)</span>.</span> Then start a BFS at node <span class="math-with-punctuation"><span class="math">\(x\)</span>,</span> and terminate it when it reaches node <span class="math-with-punctuation"><span class="math">\(v\)</span>.</span></p>
 <p>Does this algorithm work?</p>
-<div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>Yes</p></label></div>
+<div class="multiple-choices"><form><div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>Yes</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>No</p></label></div></form></div>
 <details>
     <summary>Solution</summary>

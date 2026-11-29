@@ -382,12 +382,8 @@
 </script>
 
 
-<style>
-    html.dark .practicebank-prompt-card {
-        --practicebank-prompt-accent: #6366f1;
-        --practicebank-prompt-icon: #a5b4fc;
-    }
-</style>
+<link rel="stylesheet" href="/static/study-mode.css">
+<script src="/static/study-mode.js" defer></script>
 
 
 <style>
@@ -1237,7 +1233,7 @@ def binary_search(arr, t, start, stop):
         return 1
     else:
         return numbers[0] * product(numbers[1:])</code></pre>
-<div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>Yes</p></label></div>
+<div class="multiple-choices"><form><div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>Yes</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>No—it may encounter infinite recursion because the problem size does not always decrease</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>No—it does not infinitely recurse, but the result may be incorrect</p></label></div></form></div>
 <details>
@@ -1271,7 +1267,7 @@ def binary_search(arr, t, start, stop):
         return reverse(numbers[:-1])</code></pre>
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>Yes</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>No—it may encounter infinite recursion because the problem size does not always decrease</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p>No—it does not infinitely recurse, but the result may be incorrect</p></label></div></form></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>No—it does not infinitely recurse, but the result may be incorrect</p></label></div></form></div>
 <details>
     <summary>Solution</summary>
 <p>No—it does not infinitely recurse, but the result may be incorrect.</p>
@@ -1369,7 +1365,7 @@ def binary_search(arr, t, start, stop):
 <p>Suppose this version of binary search is called on an array and with a target of <span class="inline-code"><code>t = 7</code></span>. Which of the following statements is true?</p>
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>All of the printed values must be less than or equal to 7.</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>All of the printed values must be greater than or equal to 7.</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p>Some of the printed values may be less than or equal to 7, and some may be greater than or equal to 7.</p></label></div></form></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>Some of the printed values may be less than or equal to 7, and some may be greater than or equal to 7.</p></label></div></form></div>
 <details>
     <summary>Solution</summary>
 <p>Some of the printed values may be less than or equal to 7, and some may be greater than or equal to 7.</p>
@@ -1553,8 +1549,8 @@ def iterative_binary_search(arr, target):
 <p>Note: remember that any statement about an empty array is considered to be automatically true. Also, you cannot assume that this call to <span class="inline-code"><code>binary_search</code></span> is the <i>root</i> call (it could be a recursive call).</p>
 <div class="multiple-select"><div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p><span class="inline-code"><code>arr[start] < t < arr[stop]</code></span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p><span class="inline-code"><code>arr[start] < t < arr[stop - 1]</code></span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p><span class="inline-code"><code>arr[:start] < t</code></span>. That is, everything up to but excluding <span class="inline-code"><code>arr[start]</code></span> is less than the target.</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p><span class="inline-code"><code>arr[stop:] > t</code></span>. That is, everything after <span class="inline-code"><code>stop</code></span>, including the element at <span class="inline-code"><code>stop</code></span>, is greater than the target.</p></label></div></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p><span class="inline-code"><code>arr[:start] < t</code></span>. That is, everything up to but excluding <span class="inline-code"><code>arr[start]</code></span> is less than the target.</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p><span class="inline-code"><code>arr[stop:] > t</code></span>. That is, everything after <span class="inline-code"><code>stop</code></span>, including the element at <span class="inline-code"><code>stop</code></span>, is greater than the target.</p></label></div></div>
 <details>
     <summary>Solution</summary>
 <p><span class="inline-code"><code>arr[:start] < t</code></span> and <span class="inline-code"><code>arr[stop:] > t</code></span> are both true.</p>
@@ -1590,7 +1586,7 @@ def maximum(numbers):
 <p>Is this code guaranteed to work for all non-empty lists?</p>
 <p>You should adopt the convention that the maximum of an empty list is <span class="math-with-punctuation"><span class="math">\(-\infty\)</span>.</span></p>
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>Yes: it will return the maximum number in the list.</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p>No: it may recurse infinitely.</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>No: it may recurse infinitely.</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>No: it may raise an exception.</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>No: it will run without error, but it might return the wrong answer.</p></label></div></form></div>
 <details>
@@ -1668,7 +1664,7 @@ def most_common(arr, start, stop):
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>Yes: it will always return the correct answer.</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>No: it may recurse infinitely.</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>No: it may try to access the array at an invalid index.</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p>No: it will run without error, but the element returned may not be the most common element in the array.</p></label></div></form></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>No: it will run without error, but the element returned may not be the most common element in the array.</p></label></div></form></div>
 <details>
     <summary>Solution</summary>
 <p>No: it will run without error, but the element returned may not be the most common element in the array.</p>
@@ -1714,7 +1710,7 @@ def mediansort(arr, start, stop):
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>Yes: <span class="inline-code"><code>arr</code></span> will be in sorted order after the function exits.</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>No: it may recurse infinitely.</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>No: it may try to access the array at an invalid index and then raise an exception.</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p>No: it will run without error, but <span class="inline-code"><code>arr</code></span> may not be sorted when the function exits.</p></label></div></form></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>No: it will run without error, but <span class="inline-code"><code>arr</code></span> may not be sorted when the function exits.</p></label></div></form></div>
 <details>
     <summary>Solution</summary>
 <p><b>No: it will run without error, but </b><span class="inline-code"><code>arr</code></span><b> may not be sorted when the function exits</b>.</p>
@@ -1827,7 +1823,7 @@ def new_binary_search(arr, start, stop, target):
         return new_binary_search(arr, start, middle, target)</code></pre>
 <p>Which of the following statements about the correctness of <span class="inline-code"><code>new_binary_search</code></span> is true? You may assume that <span class="inline-code"><code>arr</code></span> will be a sorted list containing at least one number, and that the initial call to <span class="inline-code"><code>new_binary_search</code></span> will be with <span class="inline-code"><code>start = 0</code></span> and <span class="inline-code"><code>stop = len(arr) - 1</code></span>.</p>
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>new_binary_search</code></span> is guaranteed to work correctly (it will find the index of the target, if the target is in the array, and return <span class="inline-code"><code>None</code></span> otherwise).</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>new_binary_search</code></span> may recurse infinitely</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>new_binary_search</code></span> may recurse infinitely</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>new_binary_search</code></span> may raise an <span class="inline-code"><code>IndexError</code></span> because it may attempt to access an element of the array which does not exist</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>new_binary_search</code></span> is guaranteed to return without raising an exception, but it may sometimes return the wrong answer</p></label></div></form></div>
 <details>
@@ -1990,7 +1986,7 @@ def find_minimum_in_rotated_sorted(arr, start, stop):
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>arr[mid] < arr[stop]</code></span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>arr[mid] > arr[start]</code></span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>arr[mid] < arr[start]</code></span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>arr[mid] > arr[mid+1]</code></span></p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>arr[mid] > arr[mid+1]</code></span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>arr[mid] < arr[mid+1]</code></span></p></label></div></form></div>
 <details>
     <summary>Solution</summary>
@@ -2187,7 +2183,7 @@ def foo(n):
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + T(n)\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + T(n^2)\)</span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + \Theta(n)\)</span></p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + \Theta(n^2)\)</span></p></label></div></form></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p><span class="math">\(T(n) = 2 T(n/2) + \Theta(n^2)\)</span></p></label></div></form></div>
 <details>
     <summary>Solution</summary>
 <p><span class="math-with-punctuation"><span class="math">\(T(n) = 2 T(n/2) + \Theta(n^2)\)</span>.</span></p>
@@ -2397,7 +2393,7 @@ def iterative_binary_search(arr, target):
 
     return None</code></pre>
 <p>Which of the following loop invariants are true, assuming that <span class="inline-code"><code>arr</code></span> is sorted and non-empty, and <span class="inline-code"><code>target</code></span> is <b>not</b> in the array? Select all that apply.</p>
-<div class="multiple-select"><div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>After each iteration, <span class="inline-code"><code>stop - start >= 0</code></span>.</p></label></div>
+<div class="multiple-select"><div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p>After each iteration, <span class="inline-code"><code>stop - start >= 0</code></span>.</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>After each iteration, <span class="inline-code"><code>stop - start >= 1</code></span>.</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>After each iteration, <span class="inline-code"><code>arr[start] <= target</code></span>.</p></label></div></div>
 <details>
@@ -2422,10 +2418,10 @@ def iterative_binary_search(arr, target):
 <p>Suppose you are sorting an array using selection sort. At the current iteration of selection sort, the array being sorted looks like this:</p>
 <pre class="code"><code class="language-python">[0, 1, 2, 2, 3, 4, 2, 10, 13, 4]</code></pre>
 <p>Which of the following are possible options for how many times the outer for loop has run? Select all that apply.</p>
-<div class="multiple-select"><div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>1</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>2</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>3</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>4</p></label></div>
+<div class="multiple-select"><div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p>1</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p>2</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p>3</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="checkbox" /><p>4</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>5</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="checkbox" /><p>6</p></label></div></div>
 <details>

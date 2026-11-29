@@ -382,12 +382,8 @@
 </script>
 
 
-<style>
-    html.dark .practicebank-prompt-card {
-        --practicebank-prompt-accent: #6366f1;
-        --practicebank-prompt-icon: #a5b4fc;
-    }
-</style>
+<link rel="stylesheet" href="/static/study-mode.css">
+<script src="/static/study-mode.js" defer></script>
 
 
 <style>
@@ -1194,7 +1190,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>1</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>2</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>3</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p>4</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>4</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>5</p></label></div></form></div>
 <details>
     <summary>Solution</summary>
@@ -1221,7 +1217,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
 <div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p>the left edge of 50</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>the right edge of 16</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>the left edge of 60</p></label></div>
-<div class="choice"><label><input name="choice" class="choice" type="radio" /><p>the right edge of 34</p></label></div>
+<div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p>the right edge of 34</p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>the left edge of 34</p></label></div></form></div>
 <details>
     <summary>Solution</summary>
@@ -1393,7 +1389,7 @@ button[aria-checked="true"] > .practicebank-switch::after { transform: translate
     else:
         parent.left = new_node</code></pre>
 <p>Let's say we want to insert a new number <span class="math">\(x\)</span> into a binary search tree. Define <span class="inline-code"><code>height_left</code></span> as the height of the left half of the binary tree (the root and everything to the left of it), and <span class="inline-code"><code>height_right</code></span> as the height of the right side. For this problem, measure height as the number of <i>nodes</i> on the longest path starting at the root (so a tree consisting of only a root has height 1). Let <span class="inline-code"><code>height_left</code></span> be greater than <span class="inline-code"><code>height_right</code></span>. In the worst case, how many iterations of the while loop of <span class="inline-code"><code>.insert()</code></span> will need to be completed?</p>
-<div class="multiple-choices"><form><div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>height_left</code></span></p></label></div>
+<div class="multiple-choices"><form><div class="choice" data-correct><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>height_left</code></span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>height_right</code></span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p><span class="inline-code"><code>height_left</code></span> + <span class="inline-code"><code>height_right</code></span></p></label></div>
 <div class="choice"><label><input name="choice" class="choice" type="radio" /><p>None of the above</p></label></div></form></div>
