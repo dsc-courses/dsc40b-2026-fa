@@ -151,7 +151,7 @@
         border-color: #2563eb;
     }
     /* in dark mode the links are the theme's sky blue, so the midterm's dot
-       matches them and its heading stays white, keeping to one blue */
+       matches them, keeping to one blue */
     html.dark .prose .tagset:has(a[href*="midterm"])::before {
         background: var(--color-sky-400);
         border-color: var(--color-sky-400);
@@ -162,9 +162,6 @@
     }
     .prose .tagset:has(a[href*="midterm"]) h2 {
         font-size: 1.4rem;
-    }
-    html:not(.dark) .prose .tagset:has(a[href*="midterm"]) h2 {
-        color: #1d4ed8;
     }
     .prose .tagset p {
         margin: .2rem 0;
