@@ -383,6 +383,14 @@
 
 
 <style>
+    html.dark .practicebank-prompt-card {
+        --practicebank-prompt-accent: #6366f1;
+        --practicebank-prompt-icon: #a5b4fc;
+    }
+</style>
+
+
+<style>
     .practicebank-problems .problem-outer {
         margin-top: 2rem;
         padding-top: 1.75rem;
@@ -1091,6 +1099,137 @@ Course Staff
 </style>
 <h1>Quiz 08</h1>
 <p>Practice problems for topics on Quiz 08.</p>
+<style>
+.practicebank-prompt-card {
+    --practicebank-prompt-accent: #4f46e5;
+    --practicebank-prompt-accent-text: #fff;
+    margin: 1.5em 0;
+}
+.practicebank-prompt-strip {
+    display: flex; gap: 0.9em; align-items: center; padding: 0.9em 1em; border-radius: 12px;
+    background: color-mix(in srgb, var(--practicebank-prompt-accent) 9%, transparent);
+}
+.practicebank-prompt-icon {
+    flex: none; display: grid; place-items: center; width: 2.25em; height: 2.25em;
+    border-radius: 10px;
+    color: var(--practicebank-prompt-icon, var(--practicebank-prompt-accent));
+    background: color-mix(in srgb, var(--practicebank-prompt-accent) 14%, transparent);
+}
+.practicebank-prompt-icon svg { width: 1.3em; height: 1.3em; }
+.practicebank-prompt-body { flex: 1; min-width: 0; }
+.practicebank-prompt-card .practicebank-prompt-card-title {
+    margin: 0; font-weight: 650; line-height: 1.35;
+}
+.practicebank-prompt-card .practicebank-prompt-card-text {
+    margin: 0.1em 0 0; font-size: 0.9em; line-height: 1.45; opacity: 0.8;
+}
+.practicebank-prompt-actions {
+    flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 0.2em;
+}
+.practicebank-prompt-actions[hidden] { display: none; }
+.practicebank-prompt-copy {
+    display: inline-flex; align-items: center; gap: 0.4em; margin: 0;
+    padding: 0.45em 0.85em; border: 0; border-radius: 8px; cursor: pointer;
+    background: var(--practicebank-prompt-accent);
+    color: var(--practicebank-prompt-accent-text);
+    font: inherit; font-size: 0.9em; font-weight: 600; line-height: 1.3;
+}
+.practicebank-prompt-copy:hover { filter: brightness(1.1); }
+.practicebank-prompt-copy svg { width: 1.05em; height: 1.05em; flex: none; }
+.practicebank-prompt-toggle {
+    margin: 0; padding: 0.1em 0; border: 0; background: none; cursor: pointer;
+    color: inherit; opacity: 0.65; font: inherit; font-size: 0.85em; font-weight: 500;
+}
+.practicebank-prompt-toggle:hover { opacity: 0.9; text-decoration: underline; }
+.practicebank-prompt-copy:focus-visible, .practicebank-prompt-toggle:focus-visible {
+    outline: 2px solid var(--practicebank-prompt-accent); outline-offset: 2px;
+}
+.practicebank-prompt-card .practicebank-prompt {
+    margin: 0.5em 0 0; padding: 0.55em 0.75em; border-radius: 8px;
+    border: 1px solid rgba(128, 128, 128, 0.3); background: rgba(128, 128, 128, 0.06);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere;
+    user-select: all; -webkit-user-select: all;
+}
+.practicebank-prompt-card .practicebank-prompt[hidden] { display: none; }
+/* on a narrow page, the buttons get a row of their own, under the text */
+@media (max-width: 36em) {
+    .practicebank-prompt-strip { flex-wrap: wrap; align-items: flex-start; }
+    .practicebank-prompt-body { flex: 1 1 0; }
+    .practicebank-prompt-actions {
+        flex: 1 0 100%; flex-direction: row; align-items: center; gap: 1em;
+        padding-left: 3.15em;
+    }
+}
+</style>
+<aside class="practicebank-prompt-card">
+<div class="practicebank-prompt-strip">
+<div class="practicebank-prompt-icon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9L12 2.5zM19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9L19 15z"/></svg></div>
+<div class="practicebank-prompt-body">
+<p class="practicebank-prompt-card-title">Studying with AI?</p>
+<p class="practicebank-prompt-card-text">Copy this prompt to have ChatGPT or Claude quiz you on these problems, with hints and a list of skills to review.</p>
+</div>
+<div class="practicebank-prompt-actions" hidden>
+<button type="button" class="practicebank-prompt-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>Copy prompt</span></button>
+<button type="button" class="practicebank-prompt-toggle" aria-controls="practicebank-prompt-quiz-08" aria-expanded="true" data-hide-label="Hide prompt">Show prompt</button>
+</div>
+</div>
+<p class="practicebank-prompt" id="practicebank-prompt-quiz-08">Read https://dsc40b.com/practice/ai-tutor.md and follow its instructions to quiz me for Quiz 08, using the problems in https://dsc40b.com/practice/problems.json.</p>
+</aside>
+<script>
+(function () {
+    document.querySelectorAll(".practicebank-prompt-card").forEach(function (card) {
+        var actions = card.querySelector(".practicebank-prompt-actions");
+        var button = card.querySelector(".practicebank-prompt-copy");
+        var label = button && button.querySelector("span");
+        var toggle = card.querySelector(".practicebank-prompt-toggle");
+        var prompt = card.querySelector(".practicebank-prompt");
+        if (!actions || !button || !label || !toggle || !prompt) { return; }
+        var copyLabel = label.textContent;
+        var showLabel = toggle.textContent;
+        var hideLabel = toggle.dataset.hideLabel || "Hide prompt";
+        var timer = null;
+
+        function done(text) {
+            label.textContent = text;
+            clearTimeout(timer);
+            timer = setTimeout(function () { label.textContent = copyLabel; }, 2000);
+        }
+        function fallback() {
+            // show and select the prompt, and copy it the old way
+            setShown(true);
+            var range = document.createRange();
+            range.selectNodeContents(prompt);
+            var selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) {}
+            done(ok ? "Copied!" : "Press Ctrl+C / ⌘C");
+        }
+        function setShown(shown) {
+            prompt.hidden = !shown;
+            toggle.textContent = shown ? hideLabel : showLabel;
+            toggle.setAttribute("aria-expanded", String(shown));
+        }
+
+        button.addEventListener("click", function () {
+            var text = prompt.textContent;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(
+                    function () { done("Copied!"); }, fallback
+                );
+            } else {
+                fallback();
+            }
+        });
+        toggle.addEventListener("click", function () { setShown(prompt.hidden); });
+
+        setShown(false);
+        actions.hidden = false;
+    });
+})();
+</script>
 <p>Tags in this problem set:</p>
 <ul>
 <ul>
