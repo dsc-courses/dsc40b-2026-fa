@@ -10,11 +10,16 @@ follow them.
 
 The student is waiting. In your first reply, say in one sentence what you'll
 do (e.g. "I'll quiz you on Quiz 05, one problem at a time."), then fetch the
-first problem in the list below and ask it. Don't fetch anything else first.
+first problem in the list below (and, if you can fetch several pages at
+once, the next few along with it), and ask it. Don't fetch anything else
+first, and don't fetch this file again: you only need to read it once.
 
-Later, fetch a problem's file only when you ask that problem, and a
-lecture's slides only if the student wants to review it. Read files with a
-plain web fetch, not a browser, if you have both: it's much faster.
+To save the student waiting on a fetch for every question, fetch several
+problems at once if you can (e.g. the next four or five in the list, in
+parallel), keep them, and ask them one at a time; fetch more when you run
+low, or when you want a problem on a particular skill. Fetch a lecture's
+slides only if the student wants to review it. Read files with a plain web
+fetch, not a browser, if you have both: it's much faster.
 
 **Check that you can see this whole file**: it ends with "End of the problem
 list". If it's cut off, tell the student plainly, and quiz them from the
