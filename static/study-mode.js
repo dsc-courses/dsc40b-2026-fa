@@ -214,11 +214,12 @@
 
                 <div class="study-overall" data-part="overall"></div>
                 <div data-part="topics"></div>
+                <div class="study-panel-foot">
+                    <button type="button" class="study-reset" data-act="forget">Reset progress…</button>
+                    <span>Saved in this browser only.</span></div>
             </div>
             <p class="study-why" data-part="why"></p>
-            <div class="study-card" data-part="card"></div>
-            <p class="study-foot">Your progress is saved in this browser only; nothing is sent anywhere.
-                <button type="button" data-act="forget">Forget my progress</button></p>`;
+            <div class="study-card" data-part="card"></div>`;
     list.before(study);
 
     // the set's topics ("Tags in this problem set:" and its list) go
@@ -880,7 +881,7 @@
           save(STORE, record);
           renderTally();
           renderSkills();
-          b.textContent = "Forget my progress";
+          b.textContent = "Reset progress…";
           delete b.dataset.sure;
           pick();
         } else {
