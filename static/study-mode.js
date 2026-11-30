@@ -819,7 +819,10 @@
       // the whole set: every skill the page's problems test
       const all = groups.flatMap((g) => g.skills);
       const [allLabel, allColor] = statusOf(all);
-      $('[data-part="overall"]').innerHTML =
+      // (with only one topic, Overall would repeat that topic's row)
+      const overall = $('[data-part="overall"]');
+      overall.hidden = groups.length < 2;
+      overall.innerHTML =
         `<span class="study-name">Overall${strongCount(all)}</span>${segments(all)}
          <span class="study-state" style="color:${allColor}">${allLabel}</span>`;
 

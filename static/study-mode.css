@@ -90,6 +90,7 @@ html.dark .study-tabs button[aria-selected="true"] { color: #f9fafb; border-bott
     padding: .45rem 0 .7rem; margin-bottom: .2rem; border-bottom: 2px solid var(--s-line);
     font-size: .9rem;
 }
+.study-overall[hidden] { display: none; }
 .study-overall .study-name { color: var(--s-text); font-weight: 700; padding-left: 1rem; }
 @media (max-width: 36rem) {
     .study-overall { grid-template-columns: 1fr 4.5rem; }
