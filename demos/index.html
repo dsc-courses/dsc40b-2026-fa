@@ -297,6 +297,47 @@
         text-transform: capitalize;
     }
 
+    /* a selected topic chip (the chips filter the problems; see the script
+       below), and the "Clear" button after the chips */
+    .prose:has(> .practicebank-problems) > ul li a[aria-pressed="true"] {
+        color: #fff;
+        background: #2563eb;
+    }
+    .prose:has(> .practicebank-problems) > ul li a[aria-pressed="true"]:hover {
+        color: #fff;
+        background: #1d4ed8;
+    }
+    html.dark .prose:has(> .practicebank-problems) > ul li a[aria-pressed="true"] {
+        color: #fff;
+        background: #2563eb;
+    }
+    .prose:has(> .practicebank-problems) > ul li.topic-clear[hidden] {
+        display: none;
+    }
+    .prose:has(> .practicebank-problems) > ul li.topic-clear button {
+        padding: .15rem .4rem;
+        font-size: .8rem;
+        font-weight: 500;
+        color: #6b7280;
+        background: none;
+        border: 0;
+        cursor: pointer;
+    }
+    .prose:has(> .practicebank-problems) > ul li.topic-clear button:hover {
+        color: #111827;
+        text-decoration: underline;
+    }
+    html.dark .prose:has(> .practicebank-problems) > ul li.topic-clear button:hover {
+        color: #f9fafb;
+    }
+    .practicebank-problems .problem-outer.topic-filtered-out,
+    .practicebank-problems .topic-empty[hidden] {
+        display: none !important;
+    }
+    .practicebank-problems .topic-empty {
+        color: #6b7280;
+    }
+
     /* the switch as a two-part control. the button's own text is hidden
        (font-size 0), and its ::before and ::after are the two parts; the
        counts come from the data-all and data-hard attributes the script
@@ -305,6 +346,16 @@
         margin: 1.5rem 0 1.75rem;
         padding: 0;
         border: 0;
+        gap: .5rem;
+    }
+    /* a small "Difficulty" label above it, like the topics' label */
+    .prose .practicebank-filter::before {
+        content: "Difficulty";
+        font-size: .75rem;
+        font-weight: 600;
+        letter-spacing: .06em;
+        text-transform: uppercase;
+        color: #6b7280;
     }
     .prose .practicebank-filter button[role="switch"] {
         display: inline-flex;
@@ -335,10 +386,10 @@
         color: #9ca3af;
     }
     .prose .practicebank-filter button::before {
-        content: "All problems" attr(data-all);
+        content: "All" attr(data-all);
     }
     .prose .practicebank-filter button::after {
-        content: "Hardest problems 🌶️" attr(data-hard);
+        content: "Hardest 🌶️" attr(data-hard);
     }
     .prose .practicebank-filter button[aria-checked="false"]::before,
     .prose .practicebank-filter button[aria-checked="true"]::after {
@@ -370,14 +421,98 @@
             title.before(back);
         }
 
-        // the counts for the two parts of the switch
+        const list = set.querySelector(':scope > .practicebank-problems');
+        const problems = [...list.querySelectorAll('.problem-outer')];
         const button = set.querySelector('.practicebank-filter button[data-only="hard"]');
-        if (button) {
-            const all = set.querySelectorAll('.practicebank-problems .problem-outer').length;
-            const hard = set.querySelectorAll('.practicebank-problems .practicebank-badge[data-badge="hard"]').length;
-            button.dataset.all = ' · ' + all;
-            button.dataset.hard = ' · ' + hard;
+        const tagsOf = p => [...p.querySelectorAll(':scope > p:first-of-type a')]
+            .map(a => a.textContent.trim().toLowerCase());
+        const isHard = p => !!p.querySelector('.practicebank-badge[data-badge="hard"]');
+
+        // the topic chips filter the problems in place: a problem is shown if
+        // it has any of the selected topics. the chips stay links to the tag
+        // pages (for no-JS and for opening in a new tab); a plain click
+        // toggles the chip instead. the selection is in the URL, as
+        // ?topics=a,b, so a filtered view can be linked to. it works
+        // alongside the hardest-problems switch, which hides problems with
+        // its own class.
+        const chips = [...set.querySelectorAll(':scope > ul > ul > li > a')];
+        const selected = new Set();
+        const empty = document.createElement('p');
+        empty.className = 'topic-empty';
+        empty.hidden = true;
+        empty.textContent = 'No problems match these filters.';
+        list.append(empty);
+        let clear = null;
+        if (chips.length) {
+            const li = document.createElement('li');
+            li.className = 'topic-clear';
+            li.hidden = true;
+            li.innerHTML = '<button type="button">Clear</button>';
+            chips[chips.length - 1].closest('ul').append(li);
+            clear = li;
         }
+
+        function update() {
+            const hardOn = button && button.getAttribute('aria-checked') === 'true';
+            let all = 0, hard = 0;
+            problems.forEach(p => {
+                const keep = !selected.size || tagsOf(p).some(t => selected.has(t));
+                p.classList.toggle('topic-filtered-out', !keep);
+                if (keep) {
+                    all++;
+                    if (isHard(p)) { hard++; }
+                }
+            });
+            // the counts for the two parts of the switch
+            if (button) {
+                button.dataset.all = ' · ' + all;
+                button.dataset.hard = ' · ' + hard;
+            }
+            // practicebank says so itself when the set has no hard problems
+            const anyHard = problems.some(isHard);
+            empty.hidden = !(selected.size && (hardOn ? hard : all) === 0 && (!hardOn || anyHard));
+            chips.forEach(a => a.setAttribute('aria-pressed',
+                String(selected.has(a.textContent.trim().toLowerCase()))));
+            if (clear) { clear.hidden = !selected.size; }
+        }
+
+        function saveToUrl() {
+            const url = new URL(location.href);
+            if (selected.size) { url.searchParams.set('topics', [...selected].join(',')); }
+            else { url.searchParams.delete('topics'); }
+            // commas are fine in a query; keep them readable
+            const href = url.href.replace(/%2C/gi, ',');
+            if (href !== location.href) { history.replaceState(history.state, '', href); }
+        }
+
+        const known = new Set(chips.map(a => a.textContent.trim().toLowerCase()));
+        (new URLSearchParams(location.search).get('topics') || '').split(',')
+            .map(t => t.trim().toLowerCase()).filter(t => known.has(t))
+            .forEach(t => selected.add(t));
+
+        chips.forEach(a => {
+            a.setAttribute('role', 'button');
+            a.addEventListener('click', event => {
+                if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+                    return;
+                }
+                event.preventDefault();
+                const t = a.textContent.trim().toLowerCase();
+                if (selected.has(t)) { selected.delete(t); } else { selected.add(t); }
+                saveToUrl();
+                update();
+            });
+        });
+        if (clear) {
+            clear.addEventListener('click', () => {
+                selected.clear();
+                saveToUrl();
+                update();
+            });
+        }
+        // the switch's state changes on click; the empty message depends on it
+        if (button) { button.addEventListener('click', () => setTimeout(update, 0)); }
+        update();
     });
 </script>
 
