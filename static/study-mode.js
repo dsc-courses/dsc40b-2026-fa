@@ -154,8 +154,11 @@
     for (const p of problems) {
       byNumber[p.n] = p;
     }
-    // the skills the page's problems test, in skills.yaml's order, by group
-    const used = new Set(problems.flatMap((p) => p.main));
+    // the skills the page's problems test, main or supporting, in
+    // skills.yaml's order, by group
+    const used = new Set(
+      problems.flatMap((p) => [...p.main, ...p.supporting]),
+    );
     const groups = [];
     for (const [id, s] of Object.entries(skills)) {
       if (!used.has(id)) {
@@ -424,7 +427,12 @@
     function pick() {
       let pool = problems;
       if (focus) {
-        const f = pool.filter((p) => p.main.includes(focus));
+        // the problems it's the point of, or, for a skill that only ever
+        // supports another, the problems that use it
+        let f = pool.filter((p) => p.main.includes(focus));
+        if (!f.length) {
+          f = pool.filter((p) => p.supporting.includes(focus));
+        }
         if (f.length) {
           pool = f;
         } else {
@@ -492,7 +500,7 @@
         ? p.main.reduce((a, b) => ((known(b) ?? -1) < (known(a) ?? -1) ? b : a))
         : null;
       const s = id ? known(id) : null;
-      const name = id ? skillName(id) : "this set";
+      const name = focus ? skillName(focus) : id ? skillName(id) : "this set";
       // the topic (the skill's group) names it; the skills panel has the
       // skill's full description
       why = focus
