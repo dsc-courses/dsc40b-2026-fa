@@ -590,10 +590,14 @@
                     "metadata": {
                         "number": 18,
                         "date": "2026-12-03",
-                        "topic": "Complexity Theory (Optional)",
+                        "topic": "Complexity Theory",
                         "reading": null
                     },
-                    "artifacts": {}
+                    "artifacts": {
+                        "slides.pdf": {
+                            "path": "materials/lectures/18-np_completeness/slides.pdf"
+                        }
+                    }
                 }
             },
             "templates": null
