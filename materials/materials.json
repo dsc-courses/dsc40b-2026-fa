@@ -583,6 +583,9 @@
                     "artifacts": {
                         "slides.pdf": {
                             "path": "materials/lectures/17-kruskal/slides.pdf"
+                        },
+                        "slides-marked.pdf": {
+                            "path": "materials/lectures/17-kruskal/slides-marked.pdf"
                         }
                     }
                 },
