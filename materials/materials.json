@@ -599,6 +599,9 @@
                     "artifacts": {
                         "slides.pdf": {
                             "path": "materials/lectures/18-np_completeness/slides.pdf"
+                        },
+                        "slides-marked.pdf": {
+                            "path": "materials/lectures/18-np_completeness/slides-marked.pdf"
                         }
                     }
                 }
