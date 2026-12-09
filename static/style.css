@@ -1079,9 +1079,6 @@
     --tw-tracking: var(--tracking-wider);
     letter-spacing: var(--tracking-wider);
   }
-  .text-amber-700 {
-    color: var(--color-amber-700);
-  }
   .text-black {
     color: var(--color-black);
   }
@@ -1105,6 +1102,9 @@
   }
   .text-gray-900 {
     color: var(--color-gray-900);
+  }
+  .text-red-600 {
+    color: var(--color-red-600);
   }
   .text-slate-400 {
     color: var(--color-slate-400);
@@ -1350,9 +1350,6 @@
       background-color: color-mix(in oklab, var(--color-sky-400) 10%, transparent);
     }
   }
-  .dark\:text-amber-300:where(.dark, .dark *) {
-    color: var(--color-amber-300);
-  }
   .dark\:text-gray-100:where(.dark, .dark *) {
     color: var(--color-gray-100);
   }
@@ -1367,6 +1364,9 @@
   }
   .dark\:text-gray-500:where(.dark, .dark *) {
     color: var(--color-gray-500);
+  }
+  .dark\:text-red-400:where(.dark, .dark *) {
+    color: var(--color-red-400);
   }
   .dark\:text-sky-300:where(.dark, .dark *) {
     color: var(--color-sky-300);
